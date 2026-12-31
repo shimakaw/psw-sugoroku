@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>MY LEARNING JOURNEY｜精神保健福祉士 学習すごろく</title>
+<style>
+:root{
+  --bg:#eef4f1; --card:#ffffff; --ink:#1d2b28; --sub:#5a6b66;
+  --teal:#0f6e63; --teal-d:#0a4f47; --coral:#e4572e; --mustard:#f2b33d;
+  --tile:#e3efe9; --tile-done:#0f6e63; --tile-now:#fdeeda;
+  --ok:#177245; --ok-bg:#e2f4e8; --ng:#b3261e; --ng-bg:#fdecea;
+  --line:#cfddd6; --chip:#e3efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101816; --card:#1a2421; --ink:#e8f0ec; --sub:#a7bab2;
+    --teal:#3ec9b6; --teal-d:#7fe0d0; --coral:#ff8a5c; --mustard:#f2b33d;
+    --tile:#22312c; --tile-done:#0f6e63; --tile-now:#3a2f1c;
+    --ok:#5fd598; --ok-bg:#173527; --ng:#ff9d94; --ng-bg:#3d1d1a;
+    --line:#33463f; --chip:#22312c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif;
+  line-height:1.7;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 48px}
+.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-radius:20px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:170px;height:170px;border-radius:50%;background:rgba(242,179,61,.35)}
+.hero::before{content:"";position:absolute;right:70px;bottom:-70px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14)}
+.kicker{letter-spacing:.22em;font-size:12px;font-weight:700;opacity:.9;margin:0}
+.hero h1{margin:6px 0 2px;font-size:clamp(24px,6vw,36px);line-height:1.3;position:relative;z-index:1}
+.hero .catch{margin:0;font-size:clamp(15px,4vw,19px);font-weight:700;color:var(--mustard);position:relative;z-index:1}
+.hero .lead{margin:12px 0 0;font-size:14.5px;position:relative;z-index:1;max-width:620px}
+.note{background:var(--tile-now);border:1.5px dashed var(--mustard);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:14px}
+.note strong{color:var(--coral)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 .step{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:2px 10px;vertical-align:3px;margin-right:8px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--chip);border-radius:14px;padding:12px;text-align:center}
+.stat .num{font-size:24px;font-weight:800;color:var(--teal-d);line-height:1.25}
+.stat .lbl{font-size:12px;color:var(--sub)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tile{border:2px solid var(--line);background:var(--tile);border-radius:16px;padding:12px 10px;min-height:104px;
+  text-align:left;cursor:pointer;color:var(--ink);font:inherit;position:relative;width:100%}
+.tile .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:var(--mustard);color:#4a3200;font-weight:800;font-size:14px;margin-bottom:6px}
+.tile .name{display:block;font-size:13.5px;font-weight:700;line-height:1.45}
+.tile .st{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--card);color:var(--sub)}
+.tile.started{border-color:var(--mustard)}
+.tile.done{background:var(--tile-done);color:#fff;border-color:var(--tile-done)}
+.tile.done .st{background:rgba(255,255,255,.22);color:#fff}
+.tile.now{outline:3px solid var(--coral);outline-offset:2px;background:var(--tile-now)}
+.tile.done.now{background:var(--tile-done)}
+.pawn{position:absolute;top:8px;right:10px;font-size:12px;font-weight:800;color:var(--coral)}
+.tile.done .pawn{color:var(--mustard)}
+@media(max-width:560px){.tile{min-height:118px;padding:10px 8px}.tile .name{font-size:12.5px}}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.chip{background:var(--chip);color:var(--teal-d);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px}
+.chip.lv{background:var(--mustard);color:#4a3200}
+.question{border-top:2px dotted var(--line);padding:18px 0 6px}
+.question:first-of-type{border-top:none}
+.points{background:var(--chip);border-radius:14px;padding:12px 16px;margin:10px 0}
+.points h4{margin:0 0 4px;font-size:14px;color:var(--teal-d)}
+.points ul{margin:0;padding-left:20px;font-size:14.5px}
+.qtext{font-weight:700;font-size:16.5px;margin:12px 0 10px}
+.qtext .qno{color:var(--coral)}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin:8px 0;cursor:pointer;font-size:15.5px;min-height:48px}
+.choice input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--teal)}
+.choice:has(input:checked){border-color:var(--teal);background:var(--chip)}
+.choice.correct{border-color:var(--ok);background:var(--ok-bg)}
+.choice.wrong{border-color:var(--ng);background:var(--ng-bg)}
+.explain{display:none;border-radius:12px;padding:12px 16px;margin:10px 0 4px;font-size:14.5px;background:var(--chip)}
+.explain.show{display:block}
+.explain .verdict{font-weight:800}
+.explain .verdict.ok{color:var(--ok)} .explain .verdict.ng{color:var(--ng)}
+.btn{display:inline-block;border:none;border-radius:999px;padding:14px 26px;font:inherit;font-weight:800;font-size:16px;
+  cursor:pointer;min-height:52px;background:var(--coral);color:#fff}
+.btn.sub-btn{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--teal-d);border:2px solid var(--teal)}
+.btn.small{padding:9px 18px;font-size:14px;min-height:44px}
+.btn.danger{background:transparent;color:var(--ng);border:2px solid var(--ng)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.result{display:none;border-radius:16px;padding:16px 18px;margin-top:18px;font-size:16px;font-weight:700;text-align:center}
+.result.show{display:block}
+.result.pass{background:var(--ok-bg);color:var(--ok)}
+.result.retry{background:var(--tile-now);color:var(--ink)}
+.msg{font-size:14px;color:var(--ng);font-weight:700;min-height:1.4em;margin-top:8px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 2px;border-bottom:1px dotted var(--line);font-size:14.5px}
+.log .score{font-weight:800;color:var(--teal-d)}
+.empty{color:var(--sub);font-size:14.5px}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.route{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.route{grid-template-columns:1fr}}
+.rstep{background:var(--tile);border-radius:16px;padding:14px;position:relative}
+.rstep .rno{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;
+  align-items:center;justify-content:center;font-weight:800;margin-bottom:6px}
+.rstep h3{margin:0 0 4px;font-size:15.5px}
+.rstep p{margin:0;font-size:13.5px;color:var(--sub)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;
+  background:var(--card);color:var(--ink);min-height:76px}
+label.flabel{font-weight:700;display:block;margin:16px 0 6px}
+ol.how{padding-left:22px;margin:8px 0}
+ol.how li{margin:6px 0}
+a{color:var(--teal-d);font-weight:700}
+.links li{margin:8px 0}
+footer{color:var(--sub);font-size:13px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">MY LEARNING JOURNEY</p>
+  <h1>精神保健福祉士 学習すごろく</h1>
+  <p class="catch">現場につながる学びを一日ひとマス。</p>
+  <p class="lead">制度・支援技法・倫理を、就労継続支援B型の実務と結びつけます。問題・採点・解説・記録は、この画面だけで完結します。1回5〜10分、毎日1テーマ（3問）ずつ進みます。</p>
+</header>
+
+<div class="note">
+  <strong>大切なお知らせ：</strong>このページの問題はAIが作成した学習用の問題です。内容に間違いが含まれている可能性があります。覚える前に、必ず過去問やテキスト、公式の情報で確認してください。
+</div>
+
+<section class="card" aria-label="進捗">
+  <h2>いまの進み具合</h2>
+  <p class="sub" id="todayLine"></p>
+  <div class="stats">
+    <div class="stat"><div class="num" id="stSessions">0回</div><div class="lbl">学習セッション</div></div>
+    <div class="stat"><div class="num" id="stLast">―</div><div class="lbl">直近の結果</div></div>
+    <div class="stat"><div class="num" id="stStarted">0 / 9</div><div class="lbl">9科目群の着手</div></div>
+    <div class="stat"><div class="num" id="stDone">0 / 9</div><div class="lbl">一周済みのマス</div></div>
+    <div class="stat"><div class="num" id="stLaps">1周目</div><div class="lbl">いまの周回</div></div>
+    <div class="stat"><div class="num">9回分・27問</div><div class="lbl">問題ストック（繰り返し可）</div></div>
+  </div>
+</section>
+
+<section class="card" aria-label="科目マップ">
+  <h2><span class="step">MAP</span>試験範囲の9マス</h2>
+  <p class="sub">マスをタップすると、その科目から学習できます。2〜3問正解で「一周済み」、0〜1問正解のときは同じテーマを別の並びで復習します。</p>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="card" id="quizCard" aria-label="今日の学習">
+  <h2><span class="step">TODAY</span><span id="quizTitle">今日のマス</span></h2>
+  <div class="qhead">
+    <span class="chip" id="quizSubject"></span>
+    <span class="chip lv" id="quizLv"></span>
+    <span class="chip">3問・約5〜10分</span>
+  </div>
+  <p class="sub">各問の「要点整理」を読んでから、選択肢を1つ選んでください。選択肢の並びは毎回シャッフルされます。</p>
+  <div id="questions"></div>
+  <p class="msg" id="quizMsg" role="alert"></p>
+  <div class="btnrow">
+    <button type="button" class="btn" id="gradeBtn">採点・解説</button>
+    <button type="button" class="btn sub-btn" id="nextBtn" style="display:none">次のマスへ →</button>
+    <button type="button" class="btn ghost" id="retryBtn" style="display:none">同じテーマを復習する</button>
+  </div>
+  <div class="result" id="resultBox"></div>
+</section>
+
+<section class="card" aria-label="学習ログ">
+  <h2><span class="step">LOG</span>学習ログ</h2>
+  <p class="sub">採点するたびに、日付・テーマ・正答数がここに残ります。</p>
+  <ul class="log" id="logList"></ul>
+  <p class="empty" id="logEmpty">まだ記録はありません。今日のマスから始めてみましょう。</p>
+</section>
+
+<section class="card" aria-label="資格ルート">
+  <h2><span class="step">ROUTE</span>資格ルート</h2>
+  <p class="sub">大卒・非福祉系から精神保健福祉士を目指す場合の、一般的な流れです。受験資格の細かな条件は、必ず試験センターの公式情報で確認してください。</p>
+  <div class="route">
+    <div class="rstep"><span class="rno">1</span><h3>大卒・非福祉系</h3><p>大学を卒業していることが出発点。福祉系の学部でなくても、養成施設のルートがあります。</p></div>
+    <div class="rstep"><span class="rno">2</span><h3>一般養成施設</h3><p>1年以上、通信・オンラインの課程もあります。入学前に費用や実習の条件を確認しましょう。</p></div>
+    <div class="rstep"><span class="rno">3</span><h3>国家試験</h3><p>9科目群を一周したら、過去問で弱点を確認して仕上げます。</p></div>
+    <div class="rstep"><span class="rno">4</span><h3>合格・登録</h3><p>試験に合格したあと、登録手続きをして精神保健福祉士として名乗れます。</p></div>
+  </div>
+  <label class="flabel" for="workExp">勤務経験メモ（自分で入力・編集できます）</label>
+  <textarea id="workExp" placeholder="例：○○事業所で○年○か月（相談援助業務の内容もメモしておくと、受験資格の確認に役立ちます）"></textarea>
+  <p class="sub" id="workExpMsg" style="margin-top:6px">入力すると自動でこのブラウザー内に保存されます。</p>
+</section>
+
+<section class="card" aria-label="使い方とバックアップ">
+  <h2><span class="step">HOW</span>使い方</h2>
+  <ol class="how">
+    <li>スマホのホーム画面のショートカットから、このページを開く</li>
+    <li>要点整理を読み、3問に回答する</li>
+    <li>「採点・解説」を押して、解説まで読む</li>
+    <li>翌日は「次のマスへ」から続ける（0〜1問正解の日は、同じテーマを復習）</li>
+  </ol>
+  <p class="sub">学習記録はこのブラウザー内（localStorage）に保存されます。端末やブラウザーを変えると自動では引き継がれません。大切な記録は、ときどきJSONで書き出して保管してください。書き出したJSONは、別の端末で読み込めます。</p>
+  <div class="btnrow">
+    <button type="button" class="btn sub-btn small" id="exportBtn">JSONで書き出す</button>
+    <button type="button" class="btn ghost small" id="importBtn">JSONを読み込む</button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    <button type="button" class="btn danger small" id="resetBtn">記録を消す</button>
+  </div>
+  <p class="msg" id="dataMsg" role="alert" style="color:var(--teal-d)"></p>
+</section>
+
+<section class="card" aria-label="出典・参考リンク">
+  <h2><span class="step">LINK</span>出典・参考リンク</h2>
+  <ul class="links">
+    <li><a href="https://kokoro.ncnp.go.jp/" target="_blank" rel="noopener">国立精神・神経医療研究センター「こころの情報サイト」</a> ― こころの病気や支援制度の公式情報</li>
+    <li><a href="https://www.sssc.or.jp/seishin/youshiki_jitsumu.html" target="_blank" rel="noopener">社会福祉振興・試験センター「相談援助の業務」（実務経験証明書の様式と記入方法）</a> ― 受験資格と実務経験の確認に</li>
+  </ul>
+</section>
+
+<footer>
+  MY LEARNING JOURNEY｜精神保健福祉士 学習すごろく（GitHub版・単体HTML）<br>
+  index.html 1ファイルだけで動きます。サーバーもログインも不要です。
+</footer>
+</div>
+
+<script>
+"use strict";
+var LV = {1:"Lv.1 入門",2:"Lv.2 基礎",3:"Lv.3 応用",4:"Lv.4 実践",5:"Lv.5 発展事例"};
+var SUBJECTS = [
+ {name:"精神医学と精神医療", questions:[
+  {lv:2, points:["統合失調症の症状は、陽性症状・陰性症状・認知機能障害に分けて考えます","陽性症状：幻聴・妄想など、本来ないものが現れる症状","陰性症状：意欲の低下、感情の平板化など","B型では、症状の波を責めず、作業量を調整する視点が大切です"],
+   q:"統合失調症の「陽性症状」にあたるものはどれですか。",
+   choices:["意欲の低下","幻聴や妄想","感情の平板化","社会的ひきこもり"], answer:1,
+   ex:"幻聴・妄想は陽性症状です。意欲の低下や感情の平板化は陰性症状に分類されます。B型の現場では、どちらの症状が生活や作業に影響しているかを見分けることが、無理のない作業設定につながります。"},
+  {lv:3, points:["うつ病では、気分の落ち込みに加え、睡眠・食欲・意欲の変化が見られます","「頑張って」と励ますだけでは、かえって負担になることがあります","希死念慮（死にたい気持ち）の有無は、丁寧に確認する大切な視点です","支援は事業所だけで抱えず、主治医や相談支援専門員と連携します"],
+   q:"B型に通う利用者が「朝起きられず、食欲もない。もう消えてしまいたい」と話しました。支援者として最も適切な対応はどれですか。",
+   choices:["「気合で来てみよう」と励まし、通常通りの作業を課す","話を丁寧に聞き、状態を確認して、主治医や相談支援専門員と連携しながら負荷を調整する","本人の話を家族にだけ伝え、事業所では何もしない","様子を見るため、数週間そっとしておく"], answer:1,
+   ex:"希死念慮を伴う訴えは、まず丁寧に聞き取り、医療・相談支援と連携することが基本です。励ましや放置は状態を悪化させるおそれがあります。"},
+  {lv:4, points:["抗精神病薬の副作用の一つに、錐体外路症状があります","手のふるえ、筋肉のこわばり、落ち着きのなさなどが見られます","支援者が服薬の中止や変更を指示してはいけません","気になる変化は、医療機関への相談を促し、関係者で共有します"],
+   q:"服薬中の利用者に、手のふるえや筋肉のこわばりが見られるようになりました。適切な対応はどれですか。",
+   choices:["薬が合っていないので、飲むのをやめるよう勧める","作業のミスが増えたので、作業量を増やして慣れさせる","副作用の可能性を考え、主治医への相談を促し、変化を記録して関係者と共有する","気のせいだと言って、取り合わない"], answer:2,
+   ex:"ふるえやこわばりは錐体外路症状の可能性があります。服薬の判断は医師が行うため、支援者は変化に気づいて医療につなぐ役割を担います。"}
+ ]},
+ {name:"現代の精神保健の課題と支援", questions:[
+  {lv:2, points:["自殺対策では、悩みに気づき、傾聴し、専門機関につなぐことが基本です","「死にたい」という訴えを、軽く受け流さないことが大切です","一人で抱え込ませず、見守りの体制をつくります","支援者自身も、チームで支え合うことが必要です"],
+   q:"利用者から「死にたい」と打ち明けられたときの対応として、最も適切なものはどれですか。",
+   choices:["話題を変えて、明るい話をする","「そんなこと言わないで」と否定する","気持ちを受け止めて話を聞き、専門機関や関係者につなぎ、一人にしない体制をつくる","秘密にする約束をして、誰にも伝えない"], answer:2,
+   ex:"傾聴と専門機関への接続、見守り体制づくりが基本です。安全に関わる情報は、チームや関係機関と共有する必要があります。"},
+  {lv:3, points:["ひきこもり支援では、本人の意思とペースの尊重が前提です","家族だけが焦って進めると、本人が追い詰められることがあります","居場所づくりから、段階的に社会参加へつなげます","B型のような日中活動の場も、選択肢の一つになります"],
+   q:"ひきこもり状態にある人への支援の考え方として、適切なものはどれですか。",
+   choices:["まず就労させることが最優先である","本人の意思を尊重しながら、居場所づくりなど段階的な支援を進める","家族が本人に代わって、すべて決めるべきである","支援は本人が外出できるようになってから始める"], answer:1,
+   ex:"本人のペースを尊重し、安心できる居場所から少しずつ広げる段階的な支援が基本です。"},
+  {lv:4, points:["「精神障害にも対応した地域包括ケアシステム」は、地域で暮らし続けるための仕組みです","医療・福祉・住まい・就労・地域の助け合いを一体的に考えます","入院中心から、地域生活中心への転換が背景にあります","B型は「就労・日中活動」の場として、この仕組みの一翼を担います"],
+   q:"「精神障害にも対応した地域包括ケアシステム」の説明として、適切なものはどれですか。",
+   choices:["精神科病院の中で、すべての支援を完結させる仕組み","医療・福祉・住まい・就労などを一体的に確保し、地域で暮らし続けられるようにする仕組み","家族がすべての介護を担う仕組み","就労できた人だけを対象とする仕組み"], answer:1,
+   ex:"地域生活を支える要素を一体的に整える考え方です。B型も日中活動・就労の場として位置づけられます。"}
+ ]},
+ {name:"精神保健福祉の原理", questions:[
+  {lv:1, points:["ノーマライゼーションは、障害のある人も地域で普通に暮らせる社会を目指す考え方です","「普通の生活」を、障害のない人と同じ条件で送れるようにします","施設中心から地域中心への流れの土台になっています","B型の工賃や作業も、地域参加の一つの形です"],
+   q:"ノーマライゼーションの説明として、最も適切なものはどれですか。",
+   choices:["障害のある人を、障害のない人に近づける訓練のこと","障害のある人も、地域社会の中で普通の生活を送れるようにする考え方","障害のある人を、専門施設でまとめて支援すること","障害の有無で、利用できるサービスを分けること"], answer:1,
+   ex:"ノーマライゼーションは、社会の側の条件を整え、誰もが普通に暮らせるようにする理念です。"},
+  {lv:2, points:["リカバリーは、症状が消えることだけを指しません","希望を持ち、自分らしく生きていく過程そのものを大切にします","自己決定や社会参加が、リカバリーの重要な要素です","支援者は「治す人」ではなく、過程に伴走する存在です"],
+   q:"精神保健福祉における「リカバリー」の考え方として、適切なものはどれですか。",
+   choices:["症状が完全になくなった状態のこと","薬を飲まなくなること","希望を持ち、自分らしく生きていく過程を大切にする考え方","就職できた時点のこと"], answer:2,
+   ex:"リカバリーは、病気とともに生きながらも、自分らしい人生を取り戻していく過程を指します。"},
+  {lv:4, points:["ストレングス視点は、本人の強みや関心に着目する見方です","できないことの指摘だけでは、意欲は育ちにくくなります","好きなこと・得意なことを作業や役割に結びつけます","B型の自社製品づくりなどは、強みを活かす好例です"],
+   q:"B型で、細かい作業は苦手だが絵を描くことが好きな利用者がいます。ストレングス視点に沿った支援はどれですか。",
+   choices:["苦手な作業だけを繰り返し練習させる","絵の力を活かせる製品づくりや役割を一緒に考え、提案する","作業ができないので、通所を控えるよう勧める","他の利用者と比較して、努力を促す"], answer:1,
+   ex:"強みや関心を活かすことが、意欲や自己肯定感、工賃アップにもつながります。"}
+ ]},
+ {name:"ソーシャルワークの理論と方法（専門）", questions:[
+  {lv:2, points:["ケースワークは、インテーク（受理）から始まります","アセスメントでは、生活状況やニーズを総合的に把握します","プランニング、実施、モニタリング、終結へと進みます","B型の個別支援計画も、この流れに沿って作られます"],
+   q:"ソーシャルワークの支援過程で、利用者の生活状況やニーズを総合的に把握する段階はどれですか。",
+   choices:["インテーク","アセスメント","モニタリング","終結"], answer:1,
+   ex:"アセスメントは、課題と強みの両面から状況を把握し、支援計画の土台を作る段階です。"},
+  {lv:3, points:["グループワークは、集団の力を活用する援助方法です","メンバー同士の相互援助（助け合い）が生まれます","共通の課題を持つ人同士で、安心感が育ちます","B型の作業グループや話し合いの場も、その実践です"],
+   q:"グループワークの特徴として、適切なものはどれですか。",
+   choices:["支援者が一方的に指導する場である","メンバー同士の相互作用や助け合いを活用する","個人の秘密を、集団で共有させることが目的である","人数が多いほど、必ず効果が高い"], answer:1,
+   ex:"集団の中の相互援助や、同じ悩みを持つ仲間との出会いが、グループワークの力です。"},
+  {lv:5, points:["個別支援計画は、本人の意向を反映して作成します","モニタリングでは、目標の達成状況や生活の変化を確認します","状況が変われば、計画を見直すことが必要です","サービス管理責任者を中心に、チームで共有します"],
+   q:"B型の利用者が、通所日数を増やしたいと希望し、体調も安定してきました。個別支援計画の扱いとして適切なものはどれですか。",
+   choices:["計画は一度作ったら、変更しない","本人の意向とモニタリング結果をもとに、計画を見直してチームで共有する","支援者の判断だけで、通所日数を倍にする","家族の希望だけで計画を変更する"], answer:1,
+   ex:"本人の意向とモニタリングを踏まえた見直しが、個別支援計画の基本です。"}
+ ]},
+ {name:"精神障害リハビリテーション論・精神保健福祉制度論", questions:[
+  {lv:2, points:["就労継続支援B型は、雇用契約を結ばずに生産活動を行うサービスです","利用者には、生産活動の対価として工賃が支払われます","A型は雇用契約を結ぶ点が、B型との大きな違いです","体調やペースに合わせた働き方ができるのがB型の特徴です"],
+   q:"就労継続支援B型の説明として、適切なものはどれですか。",
+   choices:["雇用契約を結び、最低賃金が保障される","雇用契約を結ばず、生産活動に対して工賃が支払われる","利用料を払って、趣味活動を行う場である","一般就労が決まった人だけが利用できる"], answer:1,
+   ex:"B型は雇用契約のない生産活動の場で、工賃が支払われます。雇用契約を結ぶのはA型です。"},
+  {lv:3, points:["精神障害者保健福祉手帳は、精神疾患による生活上の困難を証明する手帳です","申請の窓口は、市区町村です","手帳があると、税の控除や公共料金の割引などを受けられる場合があります","取得は本人の意思に基づき、強制されるものではありません"],
+   q:"精神障害者保健福祉手帳について、適切なものはどれですか。",
+   choices:["申請窓口は、市区町村である","手帳を持つと、必ず就職できる","医師が自動的に交付する","手帳の取得は義務である"], answer:0,
+   ex:"申請は市区町村の窓口で行います。取得は任意で、各種の支援や割引の対象になる場合があります。"},
+  {lv:4, points:["精神科の入院形態には、任意入院・医療保護入院・措置入院などがあります","任意入院は、本人の同意に基づいて行われます","医療保護入院は、精神保健指定医の診察と、家族等の同意などが要件です","入院形態は、本人の権利擁護と深く関わります"],
+   q:"精神科の「任意入院」の説明として、適切なものはどれですか。",
+   choices:["家族の同意だけで入院させる形態","本人の同意に基づいて入院する形態","都道府県知事の命令で入院させる形態","退院の希望は、一切認められない形態"], answer:1,
+   ex:"任意入院は本人の同意が前提です。入院形態の違いは、本人の自由と権利に関わる重要な知識です。"}
+ ]},
+ {name:"医学概論・心理学と心理的支援・社会学と社会システム", questions:[
+  {lv:1, points:["オペラント条件づけは、結果によって行動が増減する学習の仕組みです","ほめられるなど、望ましい結果が伴うと行動は増えやすくなります（強化）","B型で「できたこと」を認める声かけは、強化の実践です","罰による統制は、意欲を損なうおそれがあります"],
+   q:"作業ができたときに声をかけて認めることで、その行動が増えていく仕組みを何といいますか。",
+   choices:["消去","強化","般化","洞察"], answer:1,
+   ex:"望ましい結果が伴うことで行動が増えるのが「強化」です。認める声かけは支援の基本技術です。"},
+  {lv:2, points:["ラベリング理論は、社会のレッテル貼りが逸脱を強めるという見方です","「問題のある人」という見方が、本人の自己像に影響します","支援者の言葉づかいや記録の表現にも注意が必要です","強みを見る視点は、ラベリングへの対抗にもなります"],
+   q:"社会学の「ラベリング理論」の説明として、適切なものはどれですか。",
+   choices:["病気の原因は、すべて遺伝であるという考え方","社会が貼るレッテルが、本人の行動や自己像に影響するという考え方","集団の規模が大きいほど、結束が強まるという考え方","役割を演じることで、社会が成り立つという考え方"], answer:1,
+   ex:"レッテル貼りが逸脱を固定化するという視点は、支援者の言葉や記録のあり方を考えるうえで重要です。"},
+  {lv:3, points:["精神疾患のある人は、身体疾患を合併することも少なくありません","糖尿病や脂質異常症など、生活習慣病への注意が必要です","体の不調の訴えを、精神症状と決めつけないことが大切です","B型でも、健診や受診につなぐ声かけが支援になります"],
+   q:"B型の利用者が、最近のどの渇きや体重の変化を訴えています。支援者として適切な対応はどれですか。",
+   choices:["精神症状の一つとして、様子を見る","身体疾患の可能性も考え、医療機関への受診を勧める","食事を制限するよう、事業所で指示する","作業に集中すれば治ると伝える"], answer:1,
+   ex:"身体疾患の見逃しを防ぐため、体の変化は医療につなぐことが大切です。"}
+ ]},
+ {name:"社会福祉の原理と政策・社会保障・権利擁護を支える法制度", questions:[
+  {lv:2, points:["社会保障は、社会保険・公的扶助・社会福祉・公衆衛生などで構成されます","年金や医療保険は、社会保険にあたります","生活保護は、公的扶助の代表です","B型の利用料や工賃も、社会保障の仕組みと関わります"],
+   q:"日本の社会保障のうち、「公的扶助」にあたるものはどれですか。",
+   choices:["国民年金","健康保険","生活保護","介護保険"], answer:2,
+   ex:"生活保護は公的扶助です。年金・健康保険・介護保険は社会保険に分類されます。"},
+  {lv:3, points:["障害年金には、初診日・保険料の納付・障害の状態などの要件があります","精神疾患による障害も、障害年金の対象になり得ます","申請には診断書など、多くの書類が必要です","B型の工賃と年金を組み合わせて生活する人も少なくありません"],
+   q:"障害年金について、適切なものはどれですか。",
+   choices:["障害があれば、無条件で受け取れる","初診日や保険料納付などの要件を満たす必要がある","精神疾患は対象にならない","働いている人は、一切受け取れない"], answer:1,
+   ex:"障害年金には複数の要件があります。制度の案内は、年金事務所や専門家への相談につなぐことが大切です。"},
+  {lv:4, points:["成年後見制度は、判断能力が十分でない人の権利を守る制度です","財産管理や契約などの法律行為を支援します","申立ては家庭裁判所に行います","本人の意思を尊重する「意思決定支援」の考え方が重視されています"],
+   q:"成年後見制度の説明として、適切なものはどれですか。",
+   choices:["家族が自由に財産を使えるようにする制度","判断能力が十分でない人の財産管理や契約を支援し、権利を守る制度","障害のある人全員に、自動的に適用される制度","医療行為の同意を、すべて代行する制度"], answer:1,
+   ex:"成年後見制度は権利擁護の仕組みです。本人の意思尊重とあわせて理解することが大切です。"}
+ ]},
+ {name:"地域福祉と包括的支援体制・障害者福祉・刑事司法と福祉", questions:[
+  {lv:2, points:["障害者総合支援法の給付は、自立支援給付と地域生活支援事業に分かれます","就労継続支援B型は、自立支援給付の訓練等給付に位置づけられます","相談支援も、給付の一つです","地域生活支援事業は、市区町村が中心となって行います"],
+   q:"就労継続支援B型は、障害者総合支援法のどの給付に位置づけられますか。",
+   choices:["介護給付","訓練等給付","地域生活支援事業","公的扶助"], answer:1,
+   ex:"B型は訓練等給付です。サービスの位置づけを知ることは、制度理解の土台になります。"},
+  {lv:3, points:["障害者差別解消法は、障害を理由とする差別を禁止しています","合理的配慮は、負担が重すぎない範囲で、必要な調整を行うことです","配慮の内容は、本人との対話で決めることが基本です","B型の作業環境の工夫も、合理的配慮の実践です"],
+   q:"「合理的配慮」の説明として、適切なものはどれですか。",
+   choices:["障害のある人を、特別扱いして分けること","負担が重すぎない範囲で、本人の求めに応じて必要な調整を行うこと","すべての人に、まったく同じ対応をすること","配慮の内容を、支援者だけで決めること"], answer:1,
+   ex:"合理的配慮は、本人との建設的な対話を通じて、必要な調整を行う考え方です。"},
+  {lv:5, points:["地域生活定着支援センターは、刑務所などを出た人の地域生活を支援します","高齢や障害のある受刑者への福祉的支援が背景にあります","出所後の住まいや福祉サービスへの接続を調整します","再犯防止と地域での暮らしの両立を目指します"],
+   q:"地域生活定着支援センターの役割として、適切なものはどれですか。",
+   choices:["刑務所の中で、作業訓練を行う","刑務所などを出た高齢者や障害のある人を、福祉サービスや住まいにつなぐ","犯罪の捜査を行う","被害者への賠償を代行する"], answer:1,
+   ex:"刑事司法と福祉をつなぐ機関です。地域で暮らし続けるための調整を担います。"}
+ ]},
+ {name:"ソーシャルワークの基盤と専門職・理論と方法・社会福祉調査の基礎", questions:[
+  {lv:1, points:["秘密保持は、ソーシャルワーカーの倫理の基本です","利用者の情報を、本人の同意なく他者に漏らしてはいけません","ただし、生命の危険など、例外的に共有が必要な場合があります","B型の記録や申し送りでも、情報の扱いに注意します"],
+   q:"ソーシャルワーカーの倫理における「秘密保持」について、適切なものはどれですか。",
+   choices:["利用者の情報は、家族には自由に話してよい","本人の同意なく情報を漏らさないことが原則だが、生命の危険などでは共有が必要な場合がある","記録は、誰でも自由に見てよい","秘密保持のため、チーム内でも情報を共有しない"], answer:1,
+   ex:"秘密保持が原則ですが、安全確保のために関係者と共有すべき場面もあります。"},
+  {lv:2, points:["バイステックの7原則は、ケースワークの援助関係の原則です","個別化、意図的な感情表現、統制された情緒的関与などが含まれます","自己決定の尊重も、7原則の一つです","「あなたはどうしたいですか」と聞く姿勢につながります"],
+   q:"バイステックの7原則に含まれるものはどれですか。",
+   choices:["自己決定の尊重","支援者による指示の徹底","家族の意向の最優先","効率の最大化"], answer:0,
+   ex:"自己決定の尊重は、バイステックの7原則の一つで、援助関係の土台です。"},
+  {lv:3, points:["社会福祉調査には、量的調査と質的調査があります","量的調査は、アンケートなどで数値として把握する方法です","質的調査は、インタビューなどで意味や経験を深く理解する方法です","調査では、個人情報の保護と同意が欠かせません"],
+   q:"利用者へのインタビューを通じて、生活の経験や思いを深く理解しようとする調査は、どちらにあたりますか。",
+   choices:["量的調査","質的調査","国勢調査","標本調査"], answer:1,
+   ex:"インタビューなどで意味を掘り下げるのは質的調査です。数値で把握する量的調査と組み合わせて使われます。"}
+ ]}
+];
+
+var KEY = "psw-sugoroku-v1";
+function freshState(){ return {current:0, status:[0,0,0,0,0,0,0,0,0], laps:1, log:[], workExp:""}; }
+function loadState(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return freshState();
+    var s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.status) || s.status.length !== 9 || !Array.isArray(s.log)) return freshState();
+    if(typeof s.current !== "number" || s.current < 0 || s.current > 8) s.current = 0;
+    if(typeof s.laps !== "number" || s.laps < 1) s.laps = 1;
+    if(typeof s.workExp !== "string") s.workExp = "";
+    return s;
+  }catch(e){ return freshState(); }
+}
+var state = loadState();
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+}
+
+var session = null; /* {subjectIndex, items:[{q, order:[choiceIdx...]}]} */
+var graded = false;
+
+function startSession(subjectIndex){
+  state.current = subjectIndex;
+  saveState();
+  graded = false;
+  var qs = shuffle(SUBJECTS[subjectIndex].questions.map(function(q,i){ return i; }));
+  session = {
+    subjectIndex: subjectIndex,
+    items: qs.map(function(qi){
+      return { qIndex: qi, order: shuffle([0,1,2,3]) };
+    })
+  };
+  renderAll();
+}
+
+function renderStats(){
+  document.getElementById("todayLine").textContent =
+    "今日は" + todayStr() + "。" + state.laps + "周目の " + (state.current+1) + "マス目「" + SUBJECTS[state.current].name + "」から進みます。";
+  document.getElementById("stSessions").textContent = state.log.length + "回";
+  var last = state.log[0];
+  document.getElementById("stLast").textContent = last ? (last.score + "/3") : "―";
+  document.getElementById("stLast").title = last ? last.date : "";
+  var started = state.status.filter(function(v){ return v >= 1; }).length;
+  var done = state.status.filter(function(v){ return v >= 2; }).length;
+  document.getElementById("stStarted").textContent = started + " / 9";
+  document.getElementById("stDone").textContent = done + " / 9";
+  document.getElementById("stLaps").textContent = state.laps + "周目";
+  var sub = document.querySelector("#stLast + .lbl");
+  if(sub) sub.textContent = last ? ("直近の結果（" + last.date + "）") : "直近の結果";
+}
+
+var SNAKE = [0,1,2,5,4,3,6,7,8];
+function renderBoard(){
+  var board = document.getElementById("board");
+  board.innerHTML = "";
+  SNAKE.forEach(function(i){
+    var st = state.status[i];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tile" + (st === 1 ? " started" : "") + (st === 2 ? " done" : "") + (i === state.current ? " now" : "");
+    btn.setAttribute("aria-label", (i+1) + "マス目 " + SUBJECTS[i].name);
+    btn.innerHTML =
+      (i === state.current ? '<span class="pawn">● 現在地</span>' : "") +
+      '<span class="no">' + (i+1) + "</span>" +
+      '<span class="name">' + esc(SUBJECTS[i].name) + "</span>" +
+      '<span class="st">' + (st === 2 ? "一周済み" : st === 1 ? "着手" : "これから") + "</span>";
+    btn.addEventListener("click", function(){
+      startSession(i);
+      document.getElementById("quizCard").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    board.appendChild(btn);
+  });
+}
+
+function renderQuiz(){
+  var subj = SUBJECTS[session.subjectIndex];
+  document.getElementById("quizTitle").textContent =
+    "今日のマス：" + (session.subjectIndex+1) + "マス目";
+  document.getElementById("quizSubject").textContent = subj.name;
+  var lvs = session.items.map(function(it){ return subj.questions[it.qIndex].lv; });
+  document.getElementById("quizLv").textContent =
+    "難易度 " + LV[Math.min.apply(null, lvs)] + "〜" + LV[Math.max.apply(null, lvs)];
+  var box = document.getElementById("questions");
+  box.innerHTML = "";
+  session.items.forEach(function(it, qi){
+    var q = subj.questions[it.qIndex];
+    var div = document.createElement("div");
+    div.className = "question";
+    var html =
+      '<div class="qhead"><span class="chip">第' + (qi+1) + '問</span>' +
+      '<span class="chip lv">' + LV[q.lv] + "</span></div>" +
+      '<div class="points"><h4>要点整理</h4><ul>' +
+      q.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") +
+      "</ul></div>" +
+      '<p class="qtext"><span class="qno">Q' + (qi+1) + ".</span> " + esc(q.q) + "</p>";
+    it.order.forEach(function(ci){
+      html += '<label class="choice" data-q="' + qi + '" data-c="' + ci + '">' +
+        '<input type="radio" name="q' + qi + '" value="' + ci + '">' +
+        "<span>" + esc(q.choices[ci]) + "</span></label>";
+    });
+    html += '<div class="explain" id="explain' + qi + '"></div>';
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  document.getElementById("quizMsg").textContent = "";
+  var rb = document.getElementById("resultBox");
+  rb.className = "result"; rb.textContent = "";
+  document.getElementById("gradeBtn").style.display = "";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("retryBtn").style.display = "none";
+}
+
+function renderLog(){
+  var ul = document.getElementById("logList");
+  ul.innerHTML = "";
+  document.getElementById("logEmpty").style.display = state.log.length ? "none" : "";
+  state.log.slice(0, 30).forEach(function(entry){
+    var li = document.createElement("li");
+    li.innerHTML = "<span>" + esc(entry.date) + "</span><span>" + esc(entry.theme) +
+      '</span><span class="score">' + entry.score + " / 3問正解</span>";
+    ul.appendChild(li);
+  });
+}
+
+function renderAll(){
+  renderStats();
+  renderBoard();
+  renderQuiz();
+  renderLog();
+  var we = document.getElementById("workExp");
+  if(we.value !== state.workExp) we.value = state.workExp;
+}
+
+function grade(){
+  if(graded) return;
+  var subj = SUBJECTS[session.subjectIndex];
+  var answers = [];
+  for(var qi = 0; qi < 3; qi++){
+    var sel = document.querySelector('input[name="q' + qi + '"]:checked');
+    if(!sel){
+      document.getElementById("quizMsg").textContent =
+        "第" + (qi+1) + "問の答えを選んでから「採点・解説」を押してください。";
+      return;
+    }
+    answers.push(parseInt(sel.value, 10));
+  }
+  document.getElementById("quizMsg").textContent = "";
+  graded = true;
+  var score = 0;
+  session.items.forEach(function(it, qi){
+    var q = subj.questions[it.qIndex];
+    var correct = answers[qi] === q.answer;
+    if(correct) score++;
+    document.querySelectorAll('.choice[data-q="' + qi + '"]').forEach(function(label){
+      var ci = parseInt(label.getAttribute("data-c"), 10);
+      if(ci === q.answer) label.classList.add("correct");
+      else if(ci === answers[qi]) label.classList.add("wrong");
+      label.querySelector("input").disabled = true;
+    });
+    var ex = document.getElementById("explain" + qi);
+    ex.innerHTML = '<span class="verdict ' + (correct ? "ok" : "ng") + '">' +
+      (correct ? "○ 正解！" : "× 不正解") + "</span> " + esc(q.ex);
+    ex.classList.add("show");
+  });
+
+  if(state.status[session.subjectIndex] < 1) state.status[session.subjectIndex] = 1;
+  var passed = score >= 2;
+  if(passed) state.status[session.subjectIndex] = 2;
+  state.log.unshift({date: todayStr(), theme: subj.name, score: score});
+  saveState();
+
+  var rb = document.getElementById("resultBox");
+  rb.className = "result show " + (passed ? "pass" : "retry");
+  rb.textContent = passed
+    ? score + " / 3問正解。このマスは一周済みです。次のマスへ進めます。"
+    : score + " / 3問正解。解説を読んで、同じテーマを別の並びで復習しましょう。";
+  document.getElementById("gradeBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = passed ? "" : "none";
+  document.getElementById("retryBtn").style.display = passed ? "none" : "";
+  renderStats();
+  renderBoard();
+  renderLog();
+  rb.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("retryBtn").addEventListener("click", function(){
+  startSession(session.subjectIndex);
+  document.getElementById("quizCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("nextBtn").addEventListener("click", function(){
+  var allDone = state.status.every(function(v){ return v >= 2; });
+  var next = (session.subjectIndex + 1) % 9;
+  if(allDone){
+    state.laps += 1;
+    state.status = state.status.map(function(){ return 1; });
+    saveState();
+  }
+  startSession(next);
+  document.getElementById("quizCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+var workExpTimer = null;
+document.getElementById("workExp").addEventListener("input", function(e){
+  state.workExp = e.target.value;
+  saveState();
+  var msg = document.getElementById("workExpMsg");
+  msg.textContent = "保存しました（" + todayStr() + "）。";
+  clearTimeout(workExpTimer);
+  workExpTimer = setTimeout(function(){
+    msg.textContent = "入力すると自動でこのブラウザー内に保存されます。";
+  }, 2500);
+});
+
+document.getElementById("exportBtn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "psw-sugoroku-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  document.getElementById("dataMsg").textContent = "JSONを書き出しました。大切に保管してください。";
+});
+document.getElementById("importBtn").addEventListener("click", function(){
+  document.getElementById("importFile").click();
+});
+document.getElementById("importFile").addEventListener("change", function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var s = JSON.parse(reader.result);
+      if(!s || !Array.isArray(s.status) || s.status.length !== 9 || !Array.isArray(s.log)){
+        throw new Error("invalid");
+      }
+      state = {
+        current: (typeof s.current === "number" && s.current >= 0 && s.current <= 8) ? s.current : 0,
+        status: s.status.map(function(v){ return (v === 1 || v === 2) ? v : 0; }),
+        laps: (typeof s.laps === "number" && s.laps >= 1) ? s.laps : 1,
+        log: s.log.filter(function(en){
+          return en && typeof en.date === "string" && typeof en.theme === "string" && typeof en.score === "number";
+        }),
+        workExp: typeof s.workExp === "string" ? s.workExp : ""
+      };
+      saveState();
+      startSession(state.current);
+      document.getElementById("dataMsg").textContent = "JSONを読み込みました。記録を引き継ぎました。";
+    }catch(err){
+      document.getElementById("dataMsg").textContent = "読み込めませんでした。このページから書き出したJSONファイルを選んでください。";
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+var resetArmed = false, resetTimer = null;
+document.getElementById("resetBtn").addEventListener("click", function(){
+  var btn = this;
+  if(!resetArmed){
+    resetArmed = true;
+    btn.textContent = "本当に消しますか？もう一度押すと消えます";
+    resetTimer = setTimeout(function(){
+      resetArmed = false; btn.textContent = "記録を消す";
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  btn.textContent = "記録を消す";
+  state = freshState();
+  saveState();
+  startSession(0);
+  document.getElementById("dataMsg").textContent = "記録を消しました。1マス目から新しく始められます。";
+});
+
+startSession(state.current);
+</script>
+</body>
+</html>
